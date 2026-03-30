@@ -1,0 +1,22 @@
+services:
+  db:
+    image: mariadb:latest
+    container_name: mariadb-container
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD}
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - miniapp-network
+      - share-network
+volumes:
+  db_data:
+
+networks:
+  miniapp-network:
+    external: true
+  share-network:
+    external: true
